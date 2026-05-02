@@ -1,0 +1,15 @@
+CREATE OR REPLACE PROCEDURE get_employee_salary(p_emp_id IN NUMBER)
+IS
+    v_salary NUMBER;
+BEGIN
+    SELECT salary INTO v_salary
+    FROM employees
+    WHERE employee_id = p_emp_id;
+
+    DBMS_OUTPUT.PUT_LINE('Salary: ' || v_salary);
+END;
+/
+BEGIN
+    get_employee_salary(101);
+END;
+/
